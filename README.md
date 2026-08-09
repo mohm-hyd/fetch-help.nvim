@@ -32,41 +32,45 @@ require("nvim-treesitter").setup({
 })
 ```
 
+## usage
+
+```vim
+:Vimdoc <source> <page>
+```
+
 ## Examples
 
 ### Example Config:
 ```lua
 
 require("vimdoc").setup({
-    output_dir = "./doc",
-    sources = { 
-        hump = {
-            name = "hump",
+    sources = {
+        nix_any = {
+            name = "nixos-anywhere",
             fetcher = "github",
-            repo = "vrld/hump",
-            branch = "master",
+            repo = "nix-community/nixos-anywhere",
+            branch = "main",
             doc_path = "docs",
-            default_lang = "lua" -- for code blocks
-            format = "rst",
-            extension = ".rst",
-        }, 
+            default_lang = "nix",
+            format = "markdown",
+            extension = ".md",
+        },
     },
 })
 ```
 
 ### Example Workflow:
 ```vim
-:Vimdoc hump timer
+:Vimdoc nix_any quickstart
 ```
 Fetches:
 ```
-VRLD/HUMP
-docs/timer.rst
+github.com/nix-community/nixos-anywhere/docs/quickstart.md
 ```
 
 and allows for the usage of:
 ```vim
-:help hump.timer
+:help nix_any.quickstart
 ```
 to access documentation inside Neovim.
 
