@@ -13,7 +13,7 @@ require("nvim-treesitter").setup({
 
 
 require("vimdoc").setup({
-    output_dir = "./doc",
+    --output_dir = "./doc",
     sources = {
         rtd = {
             name = "readthedocs",
@@ -31,6 +31,7 @@ require("vimdoc").setup({
             repo = "vrld/hump",
             branch = "master",
             doc_path = "docs",
+            default_lang = "lua",
             format = "rst",
             extension = ".rst",
         },
@@ -41,6 +42,7 @@ require("vimdoc").setup({
             repo = "Yonaba/Moses",
             branch = "master",
             doc_path = "doc",
+            default_lang = "lua",
             format = "markdown",
             extension = ".md",
         },
@@ -58,6 +60,7 @@ require("vimdoc").setup({
             fetcher = "mediawiki",
             project_url = "https://wiki.archlinux.org",
             endpoint = "/api.php",
+            default_lang = "bash",
             format = "html",
         }
 

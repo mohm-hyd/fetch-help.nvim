@@ -9,6 +9,17 @@ local helptags = require("vimdoc.helptags")
 
 local M        = {}
 
+---@param runtime_root string
+---@param doc_dir string
+---@param tag string
+local function load_doc(runtime_root, doc_dir, tag)
+    if not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root) then
+        vim.opt.runtimepath:prepend(runtime_root)
+    end
+    helptags.update_helptags(doc_dir)
+    vim.cmd("help " .. vim.fn.fnameescape(tag))
+end
+
 ---@param request OpenRequest
 function M.open(request)
     print("Getting the docs for:", request.page)
@@ -27,8 +38,13 @@ function M.open(request)
 
     local path = config.options.output_dir .. "/" .. doc.source.name .. "/doc/" .. doc.tag .. ".txt"
 
+    local doc_dir = vim.fn.fnamemodify(path, ":h")
+    local runtime_root = vim.fn.fnamemodify(doc_dir, ":h")
+
     if cache.check_cache(path) then
         print("Doc already exists: " .. doc.tag)
+
+        helptags.update_helptags(doc_dir)
         vim.cmd("help " .. doc.tag)
         return
     end
@@ -50,15 +66,17 @@ function M.open(request)
 
     doc.output = renderer.render(doc)
 
-    writer.write(path, doc.output)
+    local ok = writer.write(path, doc.output)
 
-    local doc_dir = vim.fn.fnamemodify(path, ":h")
-    if not vim.o.runtimepath:find(doc_dir, 1, true) then
-        vim.opt.runtimepath:append(doc_dir)
+    if ok then
+        load_doc(runtime_root, doc_dir, doc.tag)
+    else
+        vim.notify(
+            "Failed to write documentation: " .. doc.tag,
+            vim.log.levels.ERROR
+        )
+        return
     end
-
-    helptags.update_helptags()
-    vim.cmd("help " .. doc.tag)
 end
 
 return M

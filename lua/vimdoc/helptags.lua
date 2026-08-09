@@ -1,8 +1,7 @@
 local M = {}
 
-function M.update_helptags()
-    local config = require("vimdoc.config")
-    vim.cmd("helptags " .. vim.fn.fnameescape(config.options.output_dir))
+function M.update_helptags(doc_dir)
+    vim.cmd("helptags " .. vim.fn.fnameescape(doc_dir))
 end
 
 return M

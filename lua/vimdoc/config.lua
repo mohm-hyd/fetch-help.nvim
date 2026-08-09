@@ -6,7 +6,7 @@ local M   = {}
 
 ---@type ConfigOptions
 M.options = {
-    output_dir = nil,
+    output_dir = vim.fn.stdpath("data") .. "/vimdoc",
     sources = {}
 }
 

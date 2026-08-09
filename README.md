@@ -1,13 +1,13 @@
- # VimDoc
+ # Vimdoc
 
 A Neovim plugin for accessing external library documentation without leaving the editor.
 
-The goal of VimDoc is to bring external documentation sources into a Neovim help-style workflow.
+The goal of Vimdoc is to bring external documentation sources into a Neovim help-style workflow.
 
-VimDoc fetches documentation from external sources, converts it into native Vim help files, generates help tags,
+Vimdoc fetches documentation from external sources, converts it into native Vim help files, generates help tags,
 and integrates it with Neovim's built-in `:help` system.
 
-VimDoc first downloads and converts documentation into Vim help files.
+Vimdoc first downloads and converts documentation into Vim help files.
 Once generated, the documentation becomes available through Neovim's built-in `:help` command.
 Each documentation format (RST, Markdown, HTML, etc.) is implemented as an adapter
 that converts raw documentation into a common intermediate representation before rendering.
@@ -16,11 +16,21 @@ This architecture allows multiple documentation formats to share the same render
 ## Current Features
 
 - Fetches documentation from supported sources.
-- Tree-sitter–based RST and Markdown parsing.
-- Adapter architecture.
+- Tree-sitter–based RST, Markdown and HTML parsing.
 - Renderer that generates native Vim help files and helptags automatically.
+- Table of Contents with vim link generation.
 - Automatic caching.
 - Configurable documentation sources.
+
+## Requirements
+
+Ensure that supported language parsers are installed through nvim-treesitter.
+```lua
+
+require("nvim-treesitter").setup({
+    ensure_installed = { "lua", "rst", "markdown", "html" },
+})
+```
 
 ## Examples
 
@@ -36,6 +46,7 @@ require("vimdoc").setup({
             repo = "vrld/hump",
             branch = "master",
             doc_path = "docs",
+            default_lang = "lua" -- for code blocks
             format = "rst",
             extension = ".rst",
         }, 
@@ -61,21 +72,9 @@ to access documentation inside Neovim.
 
 ## Supported Documentation Formats
 
-✓ reStructuredText
-  - Tree-sitter parsing
-  - Inline parsing
-  - Helptag generation
-
-✓ Markdown 
-  - Tree-sitter parsing
-  - Inline parsing
-  - Helptag generation
-
-○ HTML
-  - Planned
-
-○ MediaWiki
-  - Planned
+- rst
+- Markdown
+- HTML
 
 ## Architecture
 
@@ -93,13 +92,12 @@ flowchart TD
 
 ## Project Roadmap
 
-- HTML adapter
 - Additional fetchers
-- Download entire documentation sets
+- Downloading entire documentation sets
 - Improved cache management
-- Better configuration API
+- Improved config API
 
 ## Project Status
 
-VimDoc is currently in active development and the API may change while additional
+Vimdoc is currently in active development and the API may change while additional
 documentation formats and source backends are implemented.

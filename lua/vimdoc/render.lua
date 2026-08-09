@@ -180,8 +180,8 @@ end
 
 ---@param block Code
 ---@param output string[]
-local function render_code(block, output)
-    table.insert(output, ">")
+local function render_code(block, output, doc)
+    table.insert(output, ">" .. (block.language or doc.source.default_lang))
 
     for line in (block.text or ""):gmatch("[^\r\n]+") do
         table.insert(output, "    " .. line)
