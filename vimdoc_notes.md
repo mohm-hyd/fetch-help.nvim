@@ -1,4 +1,14 @@
 # TODO
+- The runtime issue should have something to do with both the name and the place the files are bing saved to
+Currently helpfiles are being saved in "./.local/share/nvim/vimdoc/" and the plugin itself is in
+"./.local/share/nvim/plugins/Vimdoc" there is a capitalization issue with the plugin name for one, and 
+also the first file path is prepended to the runtime when the plugin is run so for that instance it can access those help files
+but once you close neovim and reopen it it is no longer part of the runtime path becuase the plugin hasn't been run. Afterwards rrunning the plugin results in strange behaviour with thr runtimpath and the cache check .
+
+FIGURE THIS OUT
+
+- runtime works in one instance, when neovim is closed
+and reopened it can't find the helptags anymore and it says the help for those files doesn't exist
 
 - documentation deletion API
 
