@@ -1,5 +1,5 @@
-local inline = require("vimdoc.inline")
-local engine = require("vimdoc.inline_parsers.engine")
+local inline = require("fetch-help.inline")
+local engine = require("fetch-help.inline_parsers.engine")
 
 
 ---@param text string

@@ -12,7 +12,7 @@ require("nvim-treesitter").setup({
 })
 
 
-require("vimdoc").setup({
+require("fetch-help").setup({
     --output_dir = "./doc",
     sources = {
         rtd = {

@@ -1,9 +1,9 @@
 local M = {}
 
 local adapters = {
-    html = "vimdoc.adapters.html",
-    markdown = "vimdoc.adapters.markdown",
-    rst = "vimdoc.adapters.rst",
+    html = "fetch-help.adapters.html",
+    markdown = "fetch-help.adapters.markdown",
+    rst = "fetch-help.adapters.rst",
 }
 
 return setmetatable(M, {

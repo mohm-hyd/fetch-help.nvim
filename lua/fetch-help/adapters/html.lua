@@ -1,5 +1,5 @@
-local Block = require("vimdoc.blocks")
-local adapt = require("vimdoc.adapters.helpers")
+local Block = require("fetch-help.blocks")
+local adapt = require("fetch-help.adapters.helpers")
 
 local M = {}
 

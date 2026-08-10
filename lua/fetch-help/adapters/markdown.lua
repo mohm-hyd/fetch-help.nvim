@@ -1,6 +1,6 @@
-local Block = require("vimdoc.blocks")
-local adapt = require("vimdoc.adapters.helpers")
-local tree = require("vimdoc.treesitter")
+local Block = require("fetch-help.blocks")
+local adapt = require("fetch-help.adapters.helpers")
+local tree = require("fetch-help.treesitter")
 
 
 local M = {}

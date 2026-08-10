@@ -2,13 +2,13 @@ vim.opt.runtimepath:prepend(vim.fn.getcwd())
 
 
 require("nvim-treesitter").setup({
-	ensure_installed = { "lua","rst","markdown","html"},
-	highlight = { enable = true },
-	indent = { enable = true },
-	})
+    ensure_installed = { "lua", "rst", "markdown", "html" },
+    highlight = { enable = true },
+    indent = { enable = true },
+})
 
 
-require("vimdoc").setup({
+require("fetch-help").setup({
     output_dir = "./doc",
     sources = {
         rtd = {
@@ -18,7 +18,7 @@ require("vimdoc").setup({
             branch = "main",
             doc_path = "docs/user",
             format = "rst",
-            extension =".rst",
+            extension = ".rst",
         },
         hump = {
 

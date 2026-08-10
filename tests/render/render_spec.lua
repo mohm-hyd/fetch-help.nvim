@@ -1,4 +1,4 @@
-local renderer = require("vimdoc.render")
+local renderer = require("fetch-help.render")
 
 local fixture_path = "tests/fixtures/blocks.lua"
 local expected_path = "tests/expected/rendered.txt"
@@ -35,4 +35,3 @@ local function assert_same(_actual, _expected)
 end
 
 assert_same(actual, expected)
-

@@ -1,4 +1,4 @@
-local http = require("vimdoc.http")
+local http = require("fetch-help.http")
 
 local M = {}
 

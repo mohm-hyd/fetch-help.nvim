@@ -1,13 +1,13 @@
- # Vimdoc
+ # fetch-help.nvim
 
 A Neovim plugin for accessing external library documentation without leaving the editor.
 
 The goal of Vimdoc is to bring external documentation sources into a Neovim help-style workflow.
 
-Vimdoc fetches documentation from external sources, converts it into native Vim help files, generates help tags,
+Fetch-help fetches documentation from external sources, converts it into native Vim help files, generates help tags
 and integrates it with Neovim's built-in `:help` system.
 
-Vimdoc first downloads and converts documentation into Vim help files.
+It first downloads and converts documentation into Vim help files.
 Once generated, the documentation becomes available through Neovim's built-in `:help` command.
 Each documentation format (RST, Markdown, HTML, etc.) is implemented as an adapter
 that converts raw documentation into a common intermediate representation before rendering.
@@ -35,7 +35,7 @@ require("nvim-treesitter").setup({
 ## usage
 
 ```vim
-:Vimdoc <source> <page>
+:fetch <source> <page>
 ```
 
 ## Examples
@@ -43,7 +43,7 @@ require("nvim-treesitter").setup({
 ### Example Config:
 ```lua
 
-require("vimdoc").setup({
+require("fetch-help").setup({
     sources = {
         nix_any = {
             name = "nixos-anywhere",
@@ -61,7 +61,7 @@ require("vimdoc").setup({
 
 ### Example Workflow:
 ```vim
-:Vimdoc nix_any quickstart
+:fetch nix_any quickstart
 ```
 Fetches:
 ```
@@ -103,5 +103,5 @@ flowchart TD
 
 ## Project Status
 
-Vimdoc is currently in active development and the API may change while additional
+fetch-help is currently in active development and the API may change while additional
 documentation formats and source backends are implemented.

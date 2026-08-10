@@ -1,6 +1,6 @@
-local markdown = require("vimdoc.inline_parsers.markdown_inline")
-local rst = require("vimdoc.inline_parsers.rst_inline")
-local html = require("vimdoc.inline_parsers.html_inline")
+local markdown = require("fetch-help.inline_parsers.markdown_inline")
+local rst = require("fetch-help.inline_parsers.rst_inline")
+local html = require("fetch-help.inline_parsers.html_inline")
 
 local M = {}
 

@@ -1,5 +1,5 @@
 {
-  description = "Vimdoc development";
+  description = "fetch-help.nvim development";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -42,7 +42,7 @@
             if [ $# -eq 0 ]; then
               nvim --clean -u tests/init.lua
             else
-              nvim --clean -u tests/init.lua "+Vimdoc $*"
+              nvim --clean -u tests/init.lua "+fetch $*"
             fi
           }
 
@@ -51,7 +51,7 @@
       };
 
       checks.${system}.default =
-        pkgs.runCommand "Vimdoc-tests"
+        pkgs.runCommand "fetch-help-tests"
           {
             buildInputs = [
               nvim

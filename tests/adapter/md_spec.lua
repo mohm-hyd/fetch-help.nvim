@@ -1,5 +1,4 @@
-local parser = require("vimdoc.parser")
-
+local parser = require("fetch-help.parser")
 local fixture_path = "tests/fixtures/basic.md"
 local expected_path = "tests/expected/basic_md.lua"
 
@@ -37,5 +36,3 @@ end
 
 
 assert_same(actual, expected)
-
-

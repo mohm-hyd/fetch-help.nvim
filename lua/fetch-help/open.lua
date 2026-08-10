@@ -1,11 +1,11 @@
-local config   = require("vimdoc.config")
-local fetchers = require("vimdoc.fetchers")
-local parser   = require("vimdoc.parser")
-local toc      = require("vimdoc.toc")
-local renderer = require("vimdoc.render")
-local writer   = require("vimdoc.writer")
-local cache    = require("vimdoc.cache")
-local helptags = require("vimdoc.helptags")
+local config   = require("fetch-help.config")
+local fetchers = require("fetch-help.fetchers")
+local parser   = require("fetch-help.parser")
+local toc      = require("fetch-help.toc")
+local renderer = require("fetch-help.render")
+local writer   = require("fetch-help.writer")
+local cache    = require("fetch-help.cache")
+local helptags = require("fetch-help.helptags")
 
 local M        = {}
 

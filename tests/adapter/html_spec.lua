@@ -1,4 +1,4 @@
---local parser = require("vimdoc.parser")
+--local parser = require("fetch-help.parser")
 
 local fixture_path = "tests/fixtures/basic.html"
 --local expected_path = "tests/expected/basic_html.lua"

@@ -1,4 +1,4 @@
-local adapters = require("vimdoc.adapters")
+local adapters = require("fetch-help.adapters")
 
 M = {}
 
@@ -9,18 +9,18 @@ function M.parse(doc)
     local adapter = adapters[format]
 
     if not adapter then
-        error("[vimdoc] No adapter found for format: " .. tostring(format))
+        error("[fetch-help] No adapter found for format: " .. tostring(format))
     end
 
     local ok, ts_parser = pcall(vim.treesitter.get_string_parser, doc.raw, format)
     if not ok or not ts_parser then
-        error("[vimdoc] Tree-sitter parser for '" .. tostring(format) .. "' is not installed.")
+        error("[fetch-help] Tree-sitter parser for '" .. tostring(format) .. "' is not installed.")
     end
 
     local trees = ts_parser:parse()
 
     if not trees or #trees == 0 then
-        error("[vimdoc] Tree-sitter failed to parse buffer content")
+        error("[fetch-help] Tree-sitter failed to parse buffer content")
     end
 
     return adapter.adapt(trees[1], doc.raw)
