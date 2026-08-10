@@ -12,9 +12,9 @@ M.options = {
     sources = {}
 }
 
-local function add_to_runtime()
-    for source in M.options.sources do
-        local path = M.options.output_dir .. "/" .. source.name .. "/doc"
+local function add_to_runtime(options)
+    for source in options.sources do
+        local path = options.output_dir .. "/" .. source.name .. "/doc"
         local runtime_root = vim.fn.fnamemodify(path, ":h")
 
         if not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root) then
@@ -29,7 +29,7 @@ function M.setup(opts)
         M.options, opts or {}
     )
     if M.options.auto_load_doc_path then
-        add_to_runtime()
+        add_to_runtime(M.options)
     end
 end
 
