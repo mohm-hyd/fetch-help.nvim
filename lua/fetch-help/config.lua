@@ -12,9 +12,9 @@ M.options = {
     sources = {}
 }
 
-local function add_to_runtime(options)
-    for source in options.sources do
-        local path = options.output_dir .. "/" .. source.name .. "/doc"
+local function add_to_runtime()
+    for _, source in ipairs(M.options.sources) do
+        local path = M.options.output_dir .. "/" .. source.name .. "/doc"
         local runtime_root = vim.fn.fnamemodify(path, ":h")
 
         if not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root) then
