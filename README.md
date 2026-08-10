@@ -35,7 +35,7 @@ require("nvim-treesitter").setup({
 ## usage
 
 ```vim
-:fetch <source> <page>
+:Fetch <source> <page>
 ```
 
 ## Examples
@@ -61,7 +61,7 @@ require("fetch-help").setup({
 
 ### Example Workflow:
 ```vim
-:fetch nix_any quickstart
+:Fetch nix_any quickstart
 ```
 Fetches:
 ```

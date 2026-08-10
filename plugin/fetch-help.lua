@@ -1,8 +1,8 @@
 local fetch_help = require("fetch-help")
 
-vim.api.nvim_create_user_command("fetch", function(opts)
+vim.api.nvim_create_user_command("Fetch", function(opts)
         if #opts.fargs < 2 then
-            vim.notify("Usage: :fetch <source> <page>", vim.log.levels.ERROR)
+            vim.notify("Usage: :Fetch <source> <page>", vim.log.levels.ERROR)
             return
         end
 
