@@ -1,8 +1,7 @@
  # fetch-help.nvim
 
 A Neovim plugin for accessing external library documentation without leaving the editor.
-
-The goal of Vimdoc is to bring external documentation sources into a Neovim help-style workflow.
+The goal of fetch-help is to bring external documentation sources into a Neovim help-style workflow.
 
 Fetch-help fetches documentation from external sources, converts it into native Vim help files, generates help tags
 and integrates it with Neovim's built-in `:help` system.
@@ -96,6 +95,7 @@ flowchart TD
 
 ## Project Roadmap
 
+- Pandoc AST integration
 - Additional fetchers
 - Downloading entire documentation sets
 - Improved cache management

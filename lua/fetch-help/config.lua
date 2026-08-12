@@ -19,6 +19,7 @@ local function add_to_runtime()
 
         if not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root) then
             vim.opt.runtimepath:prepend(runtime_root)
+            vim.opt.runtime_root:append(runtime_root)
         end
     end
 end
@@ -29,7 +30,7 @@ function M.setup(opts)
         M.options, opts or {}
     )
     if M.options.auto_load_doc_path then
-        add_to_runtime(M.options)
+        add_to_runtime()
     end
 end
 
