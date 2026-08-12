@@ -44,8 +44,7 @@ function M.open(request)
     if cache.check_cache(path) then
         print("Doc already exists: " .. doc.tag)
 
-        helptags.update_helptags(doc_dir)
-        vim.cmd("help " .. doc.tag)
+        load_doc(runtime_root, doc_dir, doc.tag)
         return
     end
 

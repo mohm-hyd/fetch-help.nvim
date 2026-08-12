@@ -13,13 +13,14 @@ M.options = {
 }
 
 local function add_to_runtime()
-    for _, source in ipairs(M.options.sources) do
-        local path = M.options.output_dir .. "/" .. source.name .. "/doc"
-        local runtime_root = vim.fn.fnamemodify(path, ":h")
+    for _, source in pairs(M.options.sources) do
+        local runtime_root = M.options.output_dir .. "/" .. source.name
+        local doc_dir = runtime_root .. "/doc"
 
-        if not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root) then
+        if vim.fn.isdirectory(doc_dir) == 1
+            and not vim.tbl_contains(vim.opt.runtimepath:get(), runtime_root)
+        then
             vim.opt.runtimepath:prepend(runtime_root)
-            vim.opt.runtime_root:append(runtime_root)
         end
     end
 end
