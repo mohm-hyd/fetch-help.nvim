@@ -4,6 +4,7 @@ vim.pack.add({
     { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
 })
 
+vim.keymap.set("i", "jj", "<Esc>")
 
 require("nvim-treesitter").setup({
     ensure_installed = { "lua", "rst", "markdown", "html" },

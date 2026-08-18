@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 mkdir -p ./doc
-rm -rf ./doc/*
+rm -rf ~/.local/share/nvim-fetch-help/fetch-help
 

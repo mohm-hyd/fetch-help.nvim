@@ -5,10 +5,10 @@ M = {}
 ---@param doc Document
 ---@return Block[]
 function M.parse(doc)
-    local format = doc.source.format or "html"
-    local adapter = adapters[format]
+    --local format = doc.source.format or "html"
+    local adapter = adapters["pandoc"]
 
-    if not adapter then
+    --[[if not adapter then
         error("[fetch-help] No adapter found for format: " .. tostring(format))
     end
 
@@ -21,9 +21,9 @@ function M.parse(doc)
 
     if not trees or #trees == 0 then
         error("[fetch-help] Tree-sitter failed to parse buffer content")
-    end
+    end]] --
 
-    return adapter.adapt(trees[1], doc.raw)
+    return adapter.convert(doc.raw, doc.source.format)
 end
 
 return M

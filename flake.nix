@@ -1,89 +1,69 @@
 {
-  description = "fetch-help.nvim development";
+  description = "fetch-help.nvim testing dev shell";
 
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    wrappers.url = "github:BirdeeHub/nix-wrapper-modules";
+  };
 
-  outputs =
-    { self, nixpkgs }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
+  outputs = {
+    self,
+    nixpkgs,
+    ...
+  } @ inputs: let
+    # Define the systems you want to support
+    supportedSystems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
 
-      treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (p: [
-        p.lua
-        p.rst
-        p.markdown
-        p.html
-      ]);
+    # A helper function to generate outputs for each system
+    # It imports nixpkgs for the system and passes the resulting 'pkgs' to the function 'f'
+    forAllSystems = f: nixpkgs.lib.genAttrs supportedSystems (system: f (import nixpkgs {inherit system;}));
+  in {
+    packages = forAllSystems (
+      pkgs: let
+        pandoc = pkgs.stdenv.mkDerivation {
+          pname = "pandoc";
+          version = "3.10.2";
 
-      nvim = pkgs.wrapNeovim pkgs.neovim-unwrapped {
-        configure = {
-          packages.myPlugins = {
-            start = [
-              treesitter
-            ];
+          src = pkgs.fetchurl {
+            url = "https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-linux-amd64.tar.gz";
+            hash = "sha256:c7edd535941c48be6a362081a748272837de81ae11777202d9c341d3d8261c9a";
           };
+
+          nativeBuildInputs = [
+            pkgs.gnutar
+            pkgs.gzip
+          ];
+
+          installPhase = ''
+            mkdir -p $out/bin
+            cp bin/pandoc $out/bin/pandoc
+          '';
         };
-      };
-    in
-    {
-      devShells.${system}.default = pkgs.mkShell {
-        packages = [
-          nvim
-          pkgs.git
-          pkgs.curl
+
+        pkgList = with pkgs; [
+          pandoc
+          lua5_1
+          tree-sitter
+          ripgrep
+          gcc
+          fzf
+          gnumake
+          luarocks
         ];
+      in {
+        default = inputs.wrappers.wrappers.neovim.wrap {
+          inherit pkgs;
 
-        shellHook = ''
-          echo "Vimdoc testing environment"
-          echo "Test env: nvim -u tests/init.lua ."
+          env = {
+            "CONFIG_ROOT" = ./tests/.;
+            "NVIM_APPNAME" = "nvim-fetch-help";
+          };
 
-          vd() {
-            if [ $# -eq 0 ]; then
-              nvim --clean -u tests/init.lua
-            else
-              nvim --clean -u tests/init.lua "+fetch $*"
-            fi
-          }
+          runtimePkgs = pkgList;
 
-          alias cl='./tests/clean'
-        '';
-      };
-
-      checks.${system}.default =
-        pkgs.runCommand "fetch-help-tests"
-          {
-            buildInputs = [
-              nvim
-              pkgs.git
-              pkgs.curl
-            ];
-
-            src = self;
-          }
-          ''
-            set -eux
-
-            cd $src
-            export HOME=$(mktemp -d)
-
-            echo "Nvim path:"
-            ${nvim}/bin/nvim --version
-
-            echo "Runtime paths:"
-            ${nvim}/bin/nvim --headless \
-              -u tests/nix_init.lua \
-              +"lua print(vim.inspect(vim.api.nvim_list_runtime_paths()))" \
-              +q
-
-            echo "Running tests..."
-
-            ${nvim}/bin/nvim --headless \
-              -u tests/nix_init.lua \
-              -l tests/run.lua
-
-            echo "Tests finished"
-
-            touch $out          '';
-    };
+          settings.config_directory = ./.;
+        };
+      }
+    );
+  };
 }

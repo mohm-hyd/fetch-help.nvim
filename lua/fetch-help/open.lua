@@ -1,13 +1,12 @@
-local config   = require("fetch-help.config")
-local fetchers = require("fetch-help.fetchers")
-local parser   = require("fetch-help.parser")
-local toc      = require("fetch-help.toc")
-local renderer = require("fetch-help.render")
-local writer   = require("fetch-help.writer")
-local cache    = require("fetch-help.cache")
-local helptags = require("fetch-help.helptags")
+local config    = require("fetch-help.config")
+local fetchers  = require("fetch-help.fetchers")
+local converter = require("fetch-help.pandoc")
+local toc       = require("fetch-help.toc")
+local writer    = require("fetch-help.writer")
+local cache     = require("fetch-help.cache")
+local helptags  = require("fetch-help.helptags")
 
-local M        = {}
+local M         = {}
 
 ---@param runtime_root string
 ---@param doc_dir string
@@ -59,13 +58,12 @@ function M.open(request)
     end
 
     doc.raw = raw
-    doc.content = assert(parser.parse(doc))
+    doc.content = assert(converter.convert(doc.raw, doc.source.format))
 
-    toc.inject(doc)
+    --toc.inject(doc)
 
-    doc.output = renderer.render(doc)
 
-    local ok = writer.write(path, doc.output)
+    local ok = writer.write(path, doc.content)
 
     if ok then
         load_doc(runtime_root, doc_dir, doc.tag)
