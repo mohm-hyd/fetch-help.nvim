@@ -58,7 +58,7 @@ function M.open(request)
     end
 
     doc.raw = raw
-    doc.content = assert(converter.convert(doc.raw, doc.source.format))
+    doc.content = assert(converter.convert(doc.tag, doc.raw, doc.source.format))
 
     --toc.inject(doc)
 

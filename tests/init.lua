@@ -62,7 +62,7 @@ require("fetch-help").setup({
             project_url = "https://wiki.archlinux.org",
             endpoint = "/api.php",
             default_lang = "bash",
-            format = "html",
+            format = "mediawiki",
         }
 
     },

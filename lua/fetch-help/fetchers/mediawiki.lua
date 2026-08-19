@@ -3,7 +3,7 @@ local http = require("fetch-help.http")
 local M = {}
 
 ---@param request string
----@return string? html
+---@return string? wikitext
 ---@return string? error
 local function extract(request)
     local ok, data = pcall(vim.json.decode, request)
@@ -15,11 +15,10 @@ local function extract(request)
         return nil, data.error.info or "MediaWiki API error"
     end
 
-    if data.parse and data.parse.text and data.parse.text["*"] then
-        return data.parse.text["*"], nil
+    if data.parse and data.parse.wikitext then
+        return data.parse.wikitext, nil
     end
-
-    return nil, "No HTML content found in response"
+    return nil, "No wikitext content found in response"
 end
 
 ---@param source MediaWikiSource
@@ -30,7 +29,8 @@ local function genUrl(source, title)
         action = "parse",
         page = vim.uri_encode(title),
         format = "json",
-        prop = "text",
+        formatversion = "2",
+        prop = "wikitext",
         redirects = "1",
     }
 
@@ -44,7 +44,7 @@ local function genUrl(source, title)
 end
 
 ---@param doc MediaWikiDocument
----@return string? raw_html
+---@return string? raw_wikitext
 ---@return string? err
 function M.fetch(doc)
     local url = genUrl(doc.source, doc.page)
