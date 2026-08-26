@@ -12,7 +12,6 @@ require("nvim-treesitter").setup({
     indent = { enable = true },
 })
 
-
 require("fetch-help").setup({
     --output_dir = "./doc",
     sources = {
