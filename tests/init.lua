@@ -28,6 +28,7 @@ require("fetch-help").setup({
 
             name = "hump",
             fetcher = "github",
+            description = "LÖVE Helper Utilities for Massive Progression",
             repo = "vrld/hump",
             branch = "master",
             doc_path = "docs",

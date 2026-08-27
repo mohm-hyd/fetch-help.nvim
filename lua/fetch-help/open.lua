@@ -1,7 +1,6 @@
 local config    = require("fetch-help.config")
 local fetchers  = require("fetch-help.fetchers")
 local converter = require("fetch-help.pandoc")
-local toc       = require("fetch-help.toc")
 local writer    = require("fetch-help.writer")
 local cache     = require("fetch-help.cache")
 local helptags  = require("fetch-help.helptags")
@@ -58,10 +57,7 @@ function M.open(request)
     end
 
     doc.raw = raw
-    doc.content = assert(converter.convert(doc.tag, doc.raw, doc.source.format))
-
-    --toc.inject(doc)
-
+    doc.content = assert(converter.convert(doc))
 
     local ok = writer.write(path, doc.content)
 
