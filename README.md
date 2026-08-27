@@ -7,15 +7,15 @@ Fetch-help fetches documentation from external sources, converts it into native 
 and integrates it with Neovim's built-in `:help` system.
 
 It first downloads and converts documentation into Vim help files.
+It converts them vimdoc format using pandoc, and a modified version
+of the `github/khaleesi/panvimdoc` repo as the writer.
 Once generated, the documentation becomes available through Neovim's built-in `:help` command.
-Each documentation format (RST, Markdown, HTML, etc.) is implemented as an adapter
-that converts raw documentation into a common intermediate representation before rendering.
+
 This architecture allows multiple documentation formats to share the same rendering pipeline.
 
 ## Current Features
 
 - Fetches documentation from supported sources.
-- Tree-sitter–based RST, Markdown and HTML parsing.
 - Renderer that generates native Vim help files and helptags automatically.
 - Table of Contents with vim link generation.
 - Automatic caching.
@@ -23,15 +23,9 @@ This architecture allows multiple documentation formats to share the same render
 
 ## Requirements
 
-Ensure that supported language parsers are installed through nvim-treesitter.
-```lua
+Ensure that pandoc is is installed and included in your path.
 
-require("nvim-treesitter").setup({
-    ensure_installed = { "lua", "rst", "markdown", "html" },
-})
-```
-
-## usage
+## Usage
 
 ```vim
 :Fetch <source> <page>
@@ -46,6 +40,7 @@ require("fetch-help").setup({
     sources = {
         nix_any = {
             name = "nixos-anywhere",
+            description = "Install NixOs everywhere via SSH"
             fetcher = "github",
             repo = "nix-community/nixos-anywhere",
             branch = "main",
@@ -73,29 +68,13 @@ and allows for the usage of:
 ```
 to access documentation inside Neovim.
 
-## Supported Documentation Formats
+## Supported Sources
 
-- rst
-- Markdown
-- HTML
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Fetcher]
-    B[Extractor]
-    C[Parser / Adapter]
-    D[Block Representation]
-    E[Renderer]
-    F[Generated Vim Help File]
-
-    A --> B --> C --> D --> E --> F
-```
+- Github files 
+- Mediawiki pages
 
 ## Project Roadmap
 
-- Pandoc AST integration
 - Additional fetchers
 - Downloading entire documentation sets
 - Improved cache management
