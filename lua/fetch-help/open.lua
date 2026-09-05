@@ -7,6 +7,7 @@ local helptags  = require("fetch-help.helptags")
 
 local M         = {}
 
+
 ---@param runtime_root string
 ---@param doc_dir string
 ---@param tag string
@@ -41,7 +42,6 @@ function M.open(request)
 
     if cache.check_cache(path) then
         print("Doc already exists: " .. doc.tag)
-
         load_doc(runtime_root, doc_dir, doc.tag)
         return
     end
