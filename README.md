@@ -8,7 +8,7 @@ and integrates it with Neovim's built-in `:help` system.
 
 It first downloads and converts documentation into Vim help files.
 It converts them vimdoc format using pandoc, and a modified version
-of the [@kdheepak/panvimdoc](https://github.com/kdheepak/panvimdoc) repo as the writer.
+of the [@kdheepak/panvimdoc](https://github.com/kdheepak/panvimdoc) automation as the writer.
 Once generated, the documentation becomes available through Neovim's built-in `:help` command.
 
 This architecture allows multiple documentation formats to share the same rendering pipeline.

@@ -15,3 +15,15 @@ vim.api.nvim_create_user_command("Fetch", function(opts)
         nargs = "+",
     }
 )
+
+vim.api.nvim_create_user_command("Fetchlocal", function(opts)
+        fetch_help.local_add({
+            name = opts.fargs[1],
+            path = opts.fargs[2],
+            source = opts.fargs[3],
+        })
+    end,
+    {
+        nargs = "+",
+    }
+)
