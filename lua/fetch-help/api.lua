@@ -1,5 +1,6 @@
 local converter = require("fetch-help.pandoc")
 local writer    = require("fetch-help.writer")
+local config    = require("fetch-help.config")
 local cache     = require("fetch-help.cache")
 local helptags  = require("fetch-help.helptags")
 
@@ -15,27 +16,36 @@ local function load_doc(runtime_root, doc_dir, tag)
     helptags.update_helptags(doc_dir)
     vim.cmd("help " .. vim.fn.fnameescape(tag))
 end
+
+
+
 --Source needs description and format
 function M.local_add(request)
-    local path = request.path
     local name = request.name
-    local source = request.source
-    local doc_dir = vim.fn.fnamemodify(path, ":h")
-    local runtime_root = vim.fn.fnamemodify(doc_dir, ":h")
+    local doc_location = request.path
+    local source = {}
+    source.description = request.description
+    source.format = request.format
+
+
 
     local doc = {
         source = source,
-        tag = name,
+        tag = name .. '.' .. vim.fn.fnamemodify(doc_location, ":t:r"),
     }
 
-    -- if cache.check_cache(path) then
-    --     print("Doc already exists: ")
-    --     load_doc(runtime_root, doc_dir, doc.tag)
-    --     return
-    -- end
+    local path = config.options.output_dir .. "/" .. name .. "/doc/" .. doc.tag .. ".txt"
+    local doc_dir = vim.fn.fnamemodify(path, ":h")
+    local runtime_root = vim.fn.fnamemodify(doc_dir, ":h")
+
+    if cache.check_cache(path) then
+        print("Doc already exists: ")
+        load_doc(runtime_root, doc_dir, doc.tag)
+        return
+    end
 
 
-    doc.raw = vim.fn.readfile(path)
+    doc.raw = table.concat(vim.fn.readfile(doc_location))
     doc.content = assert(converter.convert(doc))
 
     local ok = writer.write(path, doc.content)

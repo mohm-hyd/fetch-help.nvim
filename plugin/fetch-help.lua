@@ -20,7 +20,8 @@ vim.api.nvim_create_user_command("Fetchlocal", function(opts)
         fetch_help.local_add({
             name = opts.fargs[1],
             path = opts.fargs[2],
-            source = opts.fargs[3],
+            decription = opts.fargs[3],
+            format = opts.fargs[4]
         })
     end,
     {
